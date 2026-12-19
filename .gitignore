@@ -1,0 +1,16 @@
+node_modules/
+.next/
+out/
+coverage/
+.env
+.env.*
+!.env.example
+*.log
+.DS_Store
+next-env.d.ts
+
+# lockfile
+package-lock.json
+
+# local notes (tech stack + roadmap) - not pushed
+docs/

@@ -17,6 +17,7 @@ function httpError(status: number) {
 describe('ChatPanel', () => {
   beforeEach(() => {
     window.localStorage.clear();
+    window.sessionStorage.clear();
     mocked.listConversations.mockResolvedValue([]);
   });
   afterEach(() => vi.resetAllMocks());
@@ -74,7 +75,15 @@ describe('ChatPanel', () => {
     expect(window.localStorage.getItem('optibot-conversation-id')).toBeNull();
   });
 
-  it('lists past conversations and reopens one', async () => {
+  it('does not list or request other visitors\' conversations without the admin token', async () => {
+    renderWithClient(<ChatPanel />);
+    await screen.findByRole('button', { name: /new chat/i });
+    expect(screen.queryByLabelText('Past conversations')).not.toBeInTheDocument();
+    expect(mocked.listConversations).not.toHaveBeenCalled();
+  });
+
+  it('lists past conversations and reopens one for the admin', async () => {
+    window.sessionStorage.setItem('optibot-admin-token', 'admin-token');
     mocked.listConversations.mockResolvedValue([{ id: 'c9', preview: 'Old question', createdAt: '2026-01-01T00:00:00Z', updatedAt: '2026-01-01T00:00:00Z' }]);
     mocked.getConversation.mockResolvedValue({
       id: 'c9',

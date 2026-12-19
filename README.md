@@ -23,7 +23,7 @@ npm run dev              # http://localhost:$PORT (3001 in the sample)
 
 ## Pages
 
-- `/chat`: ask questions, Markdown answers with **Sources**, retry on 502/503/network errors, **New Chat**, list and reopen past conversations; the open conversation survives a reload.
+- `/chat`: ask questions, Markdown answers with **Sources**, retry on 502/503/network errors, **New Chat**; the open conversation survives a reload, and a logged-in admin also sees the list of all past conversations.
 - `/login`: enter the backend's `ADMIN_API_TOKEN`. It is kept in `sessionStorage` for the browser session only and sent as `Authorization: Bearer`. The admin pages below redirect here without it, and a 401 from the API logs you out.
 - `/dashboard`: totals (new / updated / skipped), last sync, recent syncs, **Sync now**.
 - `/articles`: paginated table, debounced title search, status filter; `/articles/[id]` shows the stored Markdown.

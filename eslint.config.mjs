@@ -1,17 +1,18 @@
 import js from '@eslint/js';
 import { defineConfig, globalIgnores } from 'eslint/config';
+import nextVitals from 'eslint-config-next/core-web-vitals';
+import nextTs from 'eslint-config-next/typescript';
 import globals from 'globals';
-import tseslint from 'typescript-eslint';
 
 export default defineConfig([
-  globalIgnores(['dist/', 'coverage/', 'node_modules/', 'storage/', '.next/', 'out/']),
+  globalIgnores(['dist/', 'coverage/', 'node_modules/', 'storage/', '.next/', 'out/', 'next-env.d.ts']),
   js.configs.recommended,
-  tseslint.configs.recommended,
-  // TODO: add eslint-config-next here once Next.js is installed (docs/roadmap.md, phase 1)
+  ...nextVitals,
+  ...nextTs,
   {
     languageOptions: { globals: { ...globals.browser, ...globals.node } },
     rules: {
-      '@typescript-eslint/no-unused-vars': ['error', { argsIgnorePattern: '^_', varsIgnorePattern: '^_' }],
+      '@typescript-eslint/no-unused-vars': ['error', { argsIgnorePattern: '^_', varsIgnorePattern: '^_', ignoreRestSiblings: true }],
       '@typescript-eslint/no-explicit-any': 'warn',
     },
   },
